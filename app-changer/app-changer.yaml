@@ -1,6 +1,0 @@
-app:
-  env: dev23
-db:
-  password: "vault:secret/data/my-service/dev#password"
-test:
-  myproperty: git repository
