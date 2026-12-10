@@ -1,0 +1,6 @@
+app:
+  env: dev
+db:
+  password: "vault:secret/data/my-service/dev#password"
+test:
+  myproperty: git repository
