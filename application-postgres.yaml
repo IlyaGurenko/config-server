@@ -1,0 +1,8 @@
+datasource:
+  db-kind: postgresql
+  username: itone_user
+  # Читается из Vault (KV v2): secret/data/itone/app-changer#db_password
+  password: "vault:secret/data/itone/app-changer#db_password"
+  jdbc:
+    min-size: 2
+    max-size: 10
