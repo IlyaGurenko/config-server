@@ -1,0 +1,42 @@
+# Общие настройки инфраструктуры (PostgreSQL + Kafka) для профиля docker
+# Читаются всеми сервисами перед их собственными application-docker.yaml
+
+# --- Quarkus (app-changer) ---
+quarkus:
+  datasource:
+    db-kind: postgresql
+    username: itone_user
+    # Читается из Vault (KV v2): secret/data/itone/app-changer#db_password
+    password: "vault:secret/data/itone/app-changer#db_password"
+    jdbc:
+      url: "jdbc:postgresql://postgres:5432/itone_db?targetServerType=primary&connectTimeout=5&hostRecheckSeconds=10&options=-c%20timezone=Europe/Moscow"
+      min-size: 2
+      max-size: 10
+      acquisition-timeout: 15s
+      background-validation-interval: 30s
+
+kafka:
+  bootstrap-servers: kafka:29092
+
+# --- Spring (app-dispatcher, app-adapter, publisher-change-food-card) ---
+spring:
+  kafka:
+    bootstrap-servers: kafka:29092
+  datasource:
+    url: jdbc:postgresql://postgres:5432/itone_db
+    username: itone_user
+    driver-class-name: org.postgresql.Driver
+    postgres:
+      url: jdbc:postgresql://postgres:5432/itone_db
+      username: itone_user
+      driverClassName: org.postgresql.Driver
+
+# --- Plain Java (generator-mock-files) ---
+generator:
+  pg:
+    url: jdbc:postgresql://postgres:5432/itone_db
+    user: itone_user
+    password: "vault:secret/data/itone/app-changer#db_password"
+    pool:
+      max-size: 10
+      min-idle: 2

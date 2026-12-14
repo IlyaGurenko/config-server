@@ -1,20 +1,45 @@
 quarkus:
-  datasource:
-    db-kind: postgresql
-    username: itone_user
-    # Читается из Vault (KV v2): secret/data/itone/app-changer#db_password
-    password: "vault:secret/data/itone/app-changer#db_password"
-    jdbc:
-      min-size: 2
-      max-size: 10
+  application:
+    name: app-changer
+  transaction-manager:
+    default-transaction-timeout: 300
+  hibernate-orm:
+    quote-identifiers:
+      strategy: all
+  liquibase:
+    migrate-at-start: true
+    change-log: db/changelog/db.changelog-master.yaml
+    database-change-log-table-name: databasechangelog_changer
+    database-change-log-lock-table-name: databasechangeloglock_changer
+  kafka:
+    devservices:
+      enabled: false
+  devservices:
+    enabled: false
+  log:
+    console:
+      enabled: true
+    level: INFO
+    category:
+      "ru.itone.illya4gurenko":
+        level: DEBUG
+    file:
+      enabled: true
+      path: logs/node-161/app.log
+      level: DEBUG
+      format: "%d{yyyy-MM-dd HH:mm:ss,SSS} %-5p [%c{3.}] (%t) %s%e%n"
+      rotation:
+        file-suffix: .yyyy-MM-dd.gz
+        max-file-size: 10M
+        max-backup-index: 30
+        rotate-on-boot: false
 
 kafka:
-  bootstrap-servers: kafka:29092
   group-id: app-changer-group
 
-# Перекрывает демо-значение из app-changer/app-changer.yaml (vault:secret/data/my-service/dev#password)
-db:
-  password: "vault:secret/data/itone/app-changer#db_password"
+crypto:
+  key:
+    path: /work/config/secret.key
 
 app:
   node-id: 161

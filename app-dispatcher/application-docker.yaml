@@ -5,9 +5,24 @@ spring:
   application:
     name: app-dispatcher
   datasource:
-    username: itone_user
     # Читается из Vault (KV v2): secret/data/itone/app-dispatcher#db_password
     password: "vault:secret/data/itone/app-dispatcher#db_password"
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    database-change-log-table: databasechangelog_dispatcher
+    database-change-log-lock-table: databasechangeloglock_dispatcher
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        globally_quoted_identifiers: true
 
 logging:
-  config: file:/app/config/file-logback.xml
+  config: /app/config/file-logback.xml
+
+dynamic:
+  log:
+    path: /app/logs

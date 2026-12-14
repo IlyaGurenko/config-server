@@ -7,15 +7,15 @@ generator:
     file:
       out: /app/generated
       charset: UTF-8
-      faker:
-        locale: ru
       send:
         chunked:
           enabled: false
         multipart:
-          enabled: true
+          enabled: false
         grpc:
           enabled: false
+    faker:
+      locale: ru
     percentage:
       invalid: 0
     receiver:
@@ -24,7 +24,31 @@ generator:
       receiver:
         url: publisher-change-food-card-t:9090
     log:
-      file-path: /app/logs/app.log
+      file-path: ./logs/app.log
     logback:
       config:
         path: /app/config/file-logback.xml
+    crypto:
+      key:
+        path: /app/config/secret.key
+
+  db:
+    url: jdbc:oracle:thin:@//oracle:1521/XE
+    user: acc_app_adapter
+    # Читается из Vault (KV v2): secret/data/itone/app-adapter#db_password
+    password: "vault:secret/data/itone/app-adapter#db_password"
+    endpoint:
+      post: /api/db/populate
+
+  dispatcher:
+    url: http://app-dispatcher-t:8085
+    username: generate-files
+    password: "12345678"
+    target:
+      jdbc-url: jdbc:postgresql://postgres:5432/itone_db
+      type: POSTGRESQL
+    batch-size: 500
+    poll-interval-ms: 3000
+    unregistered-percent: 5
+    invalid-url-percent: 5
+    invalid-url: jdbc:postgresql://postgres:5999/fake_db
