@@ -1,0 +1,50 @@
+quarkus:
+  application:
+    name: app-changer
+  transaction-manager:
+    default-transaction-timeout: 300
+  hibernate-orm:
+    quote-identifiers:
+      strategy: all
+  liquibase:
+    migrate-at-start: true
+    change-log: db/changelog/db.changelog-master.yaml
+    database-change-log-table-name: databasechangelog_changer
+    database-change-log-lock-table-name: databasechangeloglock_changer
+  kafka:
+    devservices:
+      enabled: false
+  devservices:
+    enabled: false
+  log:
+    console:
+      enabled: true
+    level: INFO
+    category:
+      "ru.itone.illya4gurenko":
+        level: DEBUG
+    file:
+      enabled: true
+      path: logs/node-161/app.log
+      level: DEBUG
+      format: "%d{yyyy-MM-dd HH:mm:ss,SSS} %-5p [%c{3.}] (%t) %s%e%n"
+      rotation:
+        file-suffix: .yyyy-MM-dd.gz
+        max-file-size: 10M
+        max-backup-index: 30
+        rotate-on-boot: false
+
+kafka:
+  group-id: app-changer-group
+
+crypto:
+  key:
+    path: /work/config/secret.key
+
+app:
+  node-id: 161
+  dispatcher:
+    enabled: false
+    url: http://host.docker.internal:8085/get-datasoure-by-account
+    username: APP_CHANGER
+    password: "xP7Llfm/e2eItNeGlxNYnQ=="

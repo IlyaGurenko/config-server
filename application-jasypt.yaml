@@ -1,0 +1,41 @@
+# Общие настройки инфраструктуры (PostgreSQL + Kafka) для профиля jasypt (без Vault)
+# Пароли зашифрованы через Jasypt (мастер-пароль JASYPT_ENCRYPTOR_PASSWORD=change-me)
+
+# --- Quarkus (app-changer) ---
+quarkus:
+  datasource:
+    db-kind: postgresql
+    username: itone_user
+    password: "ENC(4I0xDy/vv8fXivJ3ZUbko8ppLT4ASqw9f13LWopRgNO5Ty0ravzBuJ1sCwd+4F4Y)"
+    jdbc:
+      url: "jdbc:postgresql://postgres:5432/itone_db?targetServerType=primary&connectTimeout=5&hostRecheckSeconds=10&options=-c%20timezone=Europe/Moscow"
+      min-size: 2
+      max-size: 10
+      acquisition-timeout: 15s
+      background-validation-interval: 30s
+
+kafka:
+  bootstrap-servers: kafka:29092
+
+# --- Spring (app-dispatcher, app-adapter, publisher-change-food-card) ---
+spring:
+  kafka:
+    bootstrap-servers: kafka:29092
+  datasource:
+    url: jdbc:postgresql://postgres:5432/itone_db
+    username: itone_user
+    driver-class-name: org.postgresql.Driver
+    postgres:
+      url: jdbc:postgresql://postgres:5432/itone_db
+      username: itone_user
+      driverClassName: org.postgresql.Driver
+
+# --- Plain Java (generator-mock-files) ---
+generator:
+  pg:
+    url: jdbc:postgresql://postgres:5432/itone_db
+    user: itone_user
+    password: "ENC(4I0xDy/vv8fXivJ3ZUbko8ppLT4ASqw9f13LWopRgNO5Ty0ravzBuJ1sCwd+4F4Y)"
+    pool:
+      max-size: 10
+      min-idle: 2
