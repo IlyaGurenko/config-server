@@ -1,5 +1,4 @@
 # Общие настройки инфраструктуры (PostgreSQL + Kafka) для профиля docker
-# Читаются всеми сервисами перед их собственными application-docker.yaml
 
 # --- Quarkus (app-changer) ---
 quarkus:
@@ -15,8 +14,9 @@ quarkus:
       acquisition-timeout: 15s
       background-validation-interval: 30s
 
-kafka:
-  bootstrap-servers: kafka:29092
+app-changer:
+  kafka:
+    bootstrap-servers: kafka:29092
 
 # --- Spring (app-dispatcher, app-adapter, publisher-change-food-card) ---
 spring:
@@ -32,7 +32,7 @@ spring:
       driverClassName: org.postgresql.Driver
 
 # --- Plain Java (generator-mock-files) ---
-generator:
+generator-mock-files:
   pg:
     url: jdbc:postgresql://postgres:5432/itone_db
     user: itone_user

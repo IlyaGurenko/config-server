@@ -34,15 +34,13 @@ quarkus:
         max-backup-index: 30
         rotate-on-boot: false
 
-kafka:
-  group-id: app-changer-group
-
-crypto:
-  key:
-    path: /work/config/secret.key
-
-app:
+app-changer:
   node-id: 161
+  kafka:
+    group-id: app-changer-group
+  crypto:
+    key:
+      path: /work/config/secret.key
   dispatcher:
     enabled: false
     url: http://host.docker.internal:8085/get-datasoure-by-account

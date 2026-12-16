@@ -1,4 +1,4 @@
-generator:
+generator-mock-files:
   files:
     server:
       port: 8080
@@ -31,6 +31,9 @@ generator:
     crypto:
       key:
         path: /app/config/secret.key
+
+  metrics:
+    port: 8090
 
   db:
     url: jdbc:oracle:thin:@//oracle:1521/XE
