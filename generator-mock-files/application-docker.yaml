@@ -38,15 +38,16 @@ generator-mock-files:
   db:
     url: jdbc:oracle:thin:@//oracle:1521/XE
     user: acc_app_adapter
-    # Читается из Vault (KV v2): secret/data/itone/app-adapter#db_password
-    password: "vault:secret/data/itone/app-adapter#db_password"
+    # Читается из Vault (KV v2): secret/data/itone/generator-mock-files#db_password
+    password: "vault:secret/data/itone/generator-mock-files#db_password"
     endpoint:
       post: /api/db/populate
 
   dispatcher:
     url: http://app-dispatcher-t:8085
     username: generate-files
-    password: "12345678"
+    # Читается из Vault (KV v2): secret/data/itone/generator-mock-files#dispatcher_password
+    password: "vault:secret/data/itone/generator-mock-files#dispatcher_password"
     target:
       jdbc-url: jdbc:postgresql://postgres:5432/itone_db
       type: POSTGRESQL

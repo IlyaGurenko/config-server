@@ -39,8 +39,8 @@ spring:
   datasource:
     url: "jdbc:oracle:thin:@(DESCRIPTION=(CONNECT_TIMEOUT=5)(TRANSPORT_CONNECT_TIMEOUT=3)(RETRY_COUNT=3)(ADDRESS_LIST=(FAILOVER=ON)(LOAD_BALANCE=OFF)(ADDRESS=(PROTOCOL=TCP)(HOST=oracle)(PORT=1521))(ADDRESS=(PROTOCOL=TCP)(HOST=oracle)(PORT=1521)))(CONNECT_DATA=(SERVICE_NAME=XE)))"
     username: acc_app_adapter
-    # Читается из Vault (KV v2): secret/data/itone/app-adapter#db_password
-    password: "vault:secret/data/itone/app-adapter#db_password"
+    # Читается из Vault (KV v2): secret/data/itone/app-adapter#oracle_password
+    password: "vault:secret/data/itone/app-adapter#oracle_password"
     driver-class-name: oracle.jdbc.OracleDriver
     hikari:
       maximum-pool-size: 20
