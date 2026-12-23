@@ -27,7 +27,7 @@ management:
 
 spring:
   application:
-    name: adapter
+    name: app-adapter
   lifecycle:
     timeout-per-shutdown-phase: 15s
   liquibase:
