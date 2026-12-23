@@ -1,4 +1,4 @@
-generator-mock-files:
+app-generator:
   files:
     server:
       port: 8080
@@ -19,10 +19,10 @@ generator-mock-files:
     percentage:
       invalid: 0
     receiver:
-      url: http://publisher-change-food-card-t:8081/api/files/upload
+      url: http://app-publisher-t:8081/api/files/upload
     grpc:
       receiver:
-        url: publisher-change-food-card-t:9090
+        url: app-publisher-t:9090
     log:
       file-path: ./logs/app.log
     logback:
@@ -38,16 +38,16 @@ generator-mock-files:
   db:
     url: jdbc:oracle:thin:@//oracle:1521/XE
     user: acc_app_adapter
-    # Читается из Vault (KV v2): secret/data/itone/generator-mock-files#db_password
-    password: "vault:secret/data/itone/generator-mock-files#db_password"
+    # Читается из Vault (KV v2): secret/data/itone/app-generator#db_password
+    password: "vault:secret/data/itone/app-generator#db_password"
     endpoint:
       post: /api/db/populate
 
   dispatcher:
     url: http://app-dispatcher-t:8085
     username: generate-files
-    # Читается из Vault (KV v2): secret/data/itone/generator-mock-files#dispatcher_password
-    password: "vault:secret/data/itone/generator-mock-files#dispatcher_password"
+    # Читается из Vault (KV v2): secret/data/itone/app-generator#dispatcher_password
+    password: "vault:secret/data/itone/app-generator#dispatcher_password"
     target:
       jdbc-url: jdbc:postgresql://postgres:5432/itone_db
       type: POSTGRESQL

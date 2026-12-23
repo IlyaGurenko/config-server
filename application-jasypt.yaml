@@ -17,7 +17,7 @@ app-changer:
   kafka:
     bootstrap-servers: kafka:29092
 
-# --- Spring (app-dispatcher, app-adapter, publisher-change-food-card) ---
+# --- Spring (app-dispatcher, app-adapter, app-publisher) ---
 spring:
   kafka:
     bootstrap-servers: kafka:29092
@@ -30,8 +30,8 @@ spring:
       username: itone_user
       driverClassName: org.postgresql.Driver
 
-# --- Plain Java (generator-mock-files) ---
-generator-mock-files:
+# --- Plain Java (app-generator) ---
+app-generator:
   pg:
     url: jdbc:postgresql://postgres:5432/itone_db
     user: itone_user
