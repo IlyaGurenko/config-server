@@ -1,0 +1,14 @@
+.idea/
+*.iml
+*.http
+.env
+.DS_Store
+
+.ai-notes/
+AGENTS.md
+AGGENTS.md
+CLAUDE.md
+GEMINI.md
+.cursor/
+.gemini/
+.claude/

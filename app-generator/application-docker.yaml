@@ -19,10 +19,10 @@ app-generator:
     percentage:
       invalid: 0
     receiver:
-      url: http://app-publisher-t:8081/api/files/upload
+      url: http://app-publisher-i:8081/api/files/upload
     grpc:
       receiver:
-        url: app-publisher-t:9090
+        url: app-publisher-i:9090
     log:
       file-path: ./logs/app.log
     logback:
@@ -44,7 +44,7 @@ app-generator:
       post: /api/db/populate
 
   dispatcher:
-    url: http://app-dispatcher-t:8085
+    url: http://app-dispatcher-i:8085
     username: generate-files
     # Читается из Vault (KV v2): secret/data/itone/app-generator#dispatcher_password
     password: "vault:secret/data/itone/app-generator#dispatcher_password"
@@ -53,6 +53,6 @@ app-generator:
       type: POSTGRESQL
     batch-size: 500
     poll-interval-ms: 3000
-    unregistered-percent: 5
-    invalid-url-percent: 5
+    unregistered-percent: 0
+    invalid-url-percent: 0
     invalid-url: jdbc:postgresql://postgres:5999/fake_db

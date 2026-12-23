@@ -44,7 +44,7 @@ app-changer:
       path: /work/config/secret.key
   dispatcher:
     enabled: true
-    url: http://app-dispatcher-t:8085/get-datasoure-by-account
+    url: http://app-dispatcher-i:8085/get-datasoure-by-account
     username: APP_CHANGER
     # AES-пароль (не Jasypt), расшифровывается AESCryptoService через crypto.key
     password: "xP7Llfm/e2eItNeGlxNYnQ=="
